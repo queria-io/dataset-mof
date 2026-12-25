@@ -1,0 +1,35 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 為替介入の実施日と金額
+description: |-
+  財務省が行った外国為替平衡操作（為替介入）の、日ごと・通貨の組ごとの金額です。1 行が 1 つの日の 1 つの通貨の組で、1991 年 4 月から収録しています。
+
+  - 円安を抑える介入は currency_bought が 日本円、円高を抑える介入は currency_sold が 日本円 です
+  - 介入の無かった日の行はありません
+  - 日ごとの金額は四半期ごとにまとめて公表されるので、直近の四半期の分は後から追加されます
+primary_key:
+  - date
+  - currency_bought
+  - currency_sold
+topics:
+  - 為替介入
+  - 外国為替平衡操作
+  - 為替
+  - 円安
+  - 円高
+sources:
+  - interventions
+columns:
+  - name: date
+    title: 実施日
+  - name: currency_bought
+    title: 買った通貨
+    dimension: categorical
+  - name: currency_sold
+    title: 売った通貨
+    dimension: categorical
+  - name: amount
+    title: 金額（億円）
+    description: 円を使わない介入は、日本銀行が公表する円の対ドル中心相場で円に換算した値
+  - name: source_url
+    title: 出典の URL
+    description: この行を取り出した CSV の URL

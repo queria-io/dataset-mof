@@ -1,0 +1,44 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 対外・対内証券投資（月次）
+description: |-
+  日本と海外の間の証券の売買を、月ごとに持つテーブルです。1 行が 1 つの月・対外か対内か・証券の種類で、2005 年 1 月から収録しています。
+
+  - direction の 対外証券投資 は日本の居住者による海外の証券の売買、対内証券投資 は海外の投資家（非居住者）による日本の証券の売買です
+  - net_acquisitions がプラスなら買い越し（取得超）、マイナスなら売り越し（処分超）です
+  - 2014 年 1 月から、投資ファンドの取引は契約型投資信託も含めて 株式・投資ファンド持分 に入ります。それより前は、契約型投資信託（オープンエンド型）が 中長期債 に入っています
+  - 小計・合計の行はありません。証券の種類を合計すると全体の値になります
+  - 対外証券投資の投資家部門ごとの内訳は portfolio_investment.monthly_transactions_by_investor にあります
+primary_key:
+  - month
+  - direction
+  - security_type
+topics:
+  - 対外証券投資
+  - 対内証券投資
+  - 海外投資家
+  - 株式
+  - 債券
+sources:
+  - securities-transactions
+columns:
+  - name: month
+    title: 月
+    description: 月の初日
+  - name: direction
+    title: 対外・対内
+    description: 対外証券投資 か 対内証券投資
+    dimension: categorical
+  - name: security_type
+    title: 証券の種類
+    description: 株式・投資ファンド持分、中長期債、短期債 のどれか
+    dimension: categorical
+  - name: acquisitions
+    title: 取得（億円）
+  - name: dispositions
+    title: 処分（億円）
+  - name: net_acquisitions
+    title: ネット（億円）
+    description: 取得から処分を引いた額。四捨五入のため、取得と処分の列の差と少し違うことがある
+  - name: source_url
+    title: 出典の URL
+    description: この行を取り出した CSV の URL
