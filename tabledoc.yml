@@ -1,0 +1,46 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: mof
+title: 財務省（国債金利・為替介入・証券投資）
+description: |-
+  財務省が公表する金融の時系列データです。平日に毎日取り直します。
+
+  - government_bonds: 国債の年限別の金利（1974 年から、営業日ごと）
+  - foreign_exchange: 為替介入の実施日と金額（1991 年から）
+  - portfolio_investment: 日本と海外の間の証券の売買（2005 年から、週・旬・月ごと）
+
+  出典：国債金利情報、外国為替平衡操作の実施状況、対外及び対内証券売買契約等の状況（財務省、https://www.mof.go.jp/）を加工して作成
+topics:
+  - 財務省
+  - 金利
+  - 国債
+  - 為替介入
+  - 証券投資
+language: ja
+licenses:
+  - JP-PDL-1.0
+sources:
+  - id: jgb-yields
+    title: 国債金利情報
+    url: https://www.mof.go.jp/jgbs/reference/interest_rate/index.htm
+  - id: interventions
+    title: 外国為替平衡操作の実施状況
+    url: https://www.mof.go.jp/policy/international_policy/reference/feio/data/index.html
+  - id: securities-transactions
+    title: 対外及び対内証券売買契約等の状況
+    url: https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/data.htm
+contributors:
+  - id: mof
+    title: 財務省
+    url: https://www.mof.go.jp/
+    roles:
+      - rightsHolder
+spatial_coverage:
+  - JP
+update_frequency: daily
+schemas:
+  - name: government_bonds
+    title: 国債
+  - name: foreign_exchange
+    title: 外国為替
+  - name: portfolio_investment
+    title: 対外・対内証券投資

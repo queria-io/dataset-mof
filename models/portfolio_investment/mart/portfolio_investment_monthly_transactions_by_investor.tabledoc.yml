@@ -1,0 +1,47 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 投資家部門別の対外証券投資（月次）
+description: |-
+  日本の居住者による海外の証券の売買を、生命保険会社や銀行などの投資家部門ごとに持つテーブルです。1 行が 1 つの月・部門・証券の種類で、2005 年 1 月から収録しています。
+
+  - 合計の部門と内訳の部門が同じ investor 列に並びます。parent_investor が内訳の 1 つ上の部門です。合計するときは、同じ parent_investor の行だけを足すか、investor = '各部門計' の行を使ってください
+  - 中央銀行・一般政府・銀行等（信託勘定）・信託銀行（信託勘定）は 2014 年 1 月からです。それより前は、1 つ上の部門の行だけがあります
+  - net_acquisitions がプラスなら買い越し（取得超）、マイナスなら売り越し（処分超）です
+  - 2014 年 1 月から、投資ファンドの取引は契約型投資信託も含めて 株式・投資ファンド持分 に入ります
+  - 金融商品取引業者は 2007 年 9 月まで証券会社、投資信託委託会社等は 2007 年 9 月まで投資信託委託業者の値です
+primary_key:
+  - month
+  - investor
+  - security_type
+topics:
+  - 対外証券投資
+  - 機関投資家
+  - 生命保険
+  - 投資信託
+  - 外債
+sources:
+  - securities-transactions
+columns:
+  - name: month
+    title: 月
+    description: 月の初日
+  - name: investor
+    title: 投資家部門
+    dimension: categorical
+  - name: parent_investor
+    title: 1 つ上の部門
+    description: 各部門計の行は NULL
+    dimension: categorical
+  - name: security_type
+    title: 証券の種類
+    description: 株式・投資ファンド持分、中長期債、短期債 のどれか
+    dimension: categorical
+  - name: acquisitions
+    title: 取得（億円）
+  - name: dispositions
+    title: 処分（億円）
+  - name: net_acquisitions
+    title: ネット（億円）
+    description: 取得から処分を引いた額。四捨五入のため、取得と処分の列の差と少し違うことがある
+  - name: source_url
+    title: 出典の URL
+    description: この行を取り出した CSV の URL

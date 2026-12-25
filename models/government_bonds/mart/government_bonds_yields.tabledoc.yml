@@ -1,0 +1,33 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 国債の年限別の金利
+description: |-
+  国債の流通市場での金利を、営業日ごと・残存期間ごとに持つテーブルです。1 行が 1 つの日の 1 つの年限で、1974 年 9 月 24 日から収録しています。
+
+  - 日本の長期金利は、maturity_years = 10 の行です
+  - 金利は、財務省が市場の実勢価格から計算した、半年複利の最終利回りです。残存期間がちょうどその年数になる値を推定したものなので、個別の銘柄の利回りとは違います
+  - 年限によって始まる日が違います。10 年は 1986 年、30 年は 1999 年、40 年は 2007 年からです
+  - 休日と、値が無い年限の行はありません
+primary_key:
+  - date
+  - maturity_years
+topics:
+  - 国債
+  - 金利
+  - 長期金利
+  - 利回り
+sources:
+  - jgb-yields
+columns:
+  - name: date
+    title: 基準日
+    description: 金利を計算した営業日
+  - name: maturity_years
+    title: 年限（年）
+    description: 残存期間。1〜10・15・20・25・30・40 のどれか
+    dimension: categorical
+  - name: yield_percent
+    title: 金利（%）
+    description: 半年複利の最終利回り
+  - name: source_url
+    title: 出典の URL
+    description: この行を取り出した CSV の URL
