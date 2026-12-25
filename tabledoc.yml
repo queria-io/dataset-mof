@@ -1,14 +1,25 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: mof
-title: 財務省（国債金利・為替介入・証券投資）
-description: |-
-  財務省が公表する金融の時系列データです。平日に毎日取り直します。
+title:
+  ja: 財務省（国債金利・為替介入・証券投資）
+  en: Ministry of Finance Japan (JGB interest rates, foreign exchange intervention, international transactions in securities)
+description:
+  ja: |-
+    財務省が公表する金融の時系列データです。平日に毎日取り直します。
 
-  - government_bonds: 国債の年限別の金利（1974 年から、営業日ごと）
-  - foreign_exchange: 為替介入の実施日と金額（1991 年から）
-  - portfolio_investment: 日本と海外の間の証券の売買（2005 年から、週・旬・月ごと）
+    - government_bonds: 国債の年限別の金利（1974 年から、営業日ごと）
+    - foreign_exchange: 為替介入の実施日と金額（1991 年から）
+    - portfolio_investment: 日本と海外の間の証券の売買（2005 年から、週・旬・月ごと）
 
-  出典：国債金利情報、外国為替平衡操作の実施状況、対外及び対内証券売買契約等の状況（財務省、https://www.mof.go.jp/）を加工して作成
+    出典：国債金利情報、外国為替平衡操作の実施状況、対外及び対内証券売買契約等の状況（財務省、https://www.mof.go.jp/）を加工して作成
+  en: |-
+    Financial time series data published by the Ministry of Finance Japan. The data is retrieved again every day on weekdays.
+
+    - government_bonds: Japanese Government Bond interest rates by maturity (from 1974, every business day)
+    - foreign_exchange: Dates and amounts of foreign exchange intervention (from 1991)
+    - portfolio_investment: Securities transactions between Japan and other countries (from 2005, weekly, by ten-day period, and monthly)
+
+    Source: Created by processing Interest Rate Information, Foreign Exchange Intervention Operations, and International Transactions in Securities (Ministry of Finance Japan, https://www.mof.go.jp/)
 topics:
   - 財務省
   - 金利
@@ -39,8 +50,14 @@ spatial_coverage:
 update_frequency: daily
 schemas:
   - name: government_bonds
-    title: 国債
+    title:
+      ja: 国債
+      en: Japanese Government Bonds
   - name: foreign_exchange
-    title: 外国為替
+    title:
+      ja: 外国為替
+      en: Foreign exchange
   - name: portfolio_investment
-    title: 対外・対内証券投資
+    title:
+      ja: 対外・対内証券投資
+      en: International transactions in securities
