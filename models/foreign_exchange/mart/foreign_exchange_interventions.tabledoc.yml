@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 為替介入の実施日と金額
-description: |-
-  財務省が行った外国為替平衡操作（為替介入）の、日ごと・通貨の組ごとの金額です。1 行が 1 つの日の 1 つの通貨の組で、1991 年 4 月から収録しています。
+title:
+  ja: 為替介入の実施日と金額
+  en: Dates and amounts of foreign exchange intervention
+description:
+  ja: |-
+    財務省が行った外国為替平衡操作（為替介入）の、日ごと・通貨の組ごとの金額です。1 行が 1 つの日の 1 つの通貨の組で、1991 年 4 月から収録しています。
 
-  - 円安を抑える介入は currency_bought が 日本円、円高を抑える介入は currency_sold が 日本円 です
-  - 介入の無かった日の行はありません
-  - 日ごとの金額は四半期ごとにまとめて公表されるので、直近の四半期の分は後から追加されます
+    - 円安を抑える介入は currency_bought が 日本円、円高を抑える介入は currency_sold が 日本円 です
+    - 介入の無かった日の行はありません
+    - 日ごとの金額は四半期ごとにまとめて公表されるので、直近の四半期の分は後から追加されます
+  en: |-
+    Daily amounts by currency pair of the foreign exchange intervention operations carried out by the Ministry of Finance. Each row is one currency pair on one day, covering April 1991 onward.
+
+    - Interventions to curb yen depreciation have 日本円 (Japanese yen) in currency_bought, and interventions to curb yen appreciation have 日本円 in currency_sold
+    - There are no rows for days without intervention
+    - Daily amounts are published quarterly, so data for the most recent quarter is added later
 primary_key:
   - date
   - currency_bought
@@ -20,16 +29,30 @@ sources:
   - interventions
 columns:
   - name: date
-    title: 実施日
+    title:
+      ja: 実施日
+      en: Date of intervention
   - name: currency_bought
-    title: 買った通貨
+    title:
+      ja: 買った通貨
+      en: Currency bought
     dimension: categorical
   - name: currency_sold
-    title: 売った通貨
+    title:
+      ja: 売った通貨
+      en: Currency sold
     dimension: categorical
   - name: amount
-    title: 金額（億円）
-    description: 円を使わない介入は、日本銀行が公表する円の対ドル中心相場で円に換算した値
+    title:
+      ja: 金額（億円）
+      en: Amount (100 million yen)
+    description:
+      ja: 円を使わない介入は、日本銀行が公表する円の対ドル中心相場で円に換算した値
+      en: For interventions that do not use yen, the value converted into yen at the central rate of the yen against the US dollar published by the Bank of Japan
   - name: source_url
-    title: 出典の URL
-    description: この行を取り出した CSV の URL
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出した CSV の URL
+      en: URL of the CSV file from which this row was taken

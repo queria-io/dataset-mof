@@ -1,13 +1,24 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 対外・対内証券投資（旬別）
-description: |-
-  日本と海外の間の証券の売買を、上旬・中旬・下旬ごとに持つテーブルです。1 行が 1 つの旬・対外か対内か・証券の種類で、2005 年 1 月から収録しています。
+title:
+  ja: 対外・対内証券投資（旬別）
+  en: International transactions in securities (ten-day periods)
+description:
+  ja: |-
+    日本と海外の間の証券の売買を、上旬・中旬・下旬ごとに持つテーブルです。1 行が 1 つの旬・対外か対内か・証券の種類で、2005 年 1 月から収録しています。
 
-  - direction の 対外証券投資 は日本の居住者による海外の証券の売買、対内証券投資 は海外の投資家（非居住者）による日本の証券の売買です
-  - net_acquisitions がプラスなら買い越し（取得超）、マイナスなら売り越し（処分超）です
-  - 2014 年 1 月から、投資ファンドの取引は契約型投資信託も含めて 株式・投資ファンド持分 に入ります。それより前は、契約型投資信託（オープンエンド型）が 中長期債 に入っています
-  - 小計・合計の行はありません。証券の種類を合計すると全体の値になります
-  - 旬の値を合計すると portfolio_investment.monthly_transactions の月の値になります（四捨五入の差を除く）
+    - direction の 対外証券投資 は日本の居住者による海外の証券の売買、対内証券投資 は海外の投資家（非居住者）による日本の証券の売買です
+    - net_acquisitions がプラスなら買い越し（取得超）、マイナスなら売り越し（処分超）です
+    - 2014 年 1 月から、投資ファンドの取引は契約型投資信託も含めて 株式・投資ファンド持分 に入ります。それより前は、契約型投資信託（オープンエンド型）が 中長期債 に入っています
+    - 小計・合計の行はありません。証券の種類を合計すると全体の値になります
+    - 旬の値を合計すると portfolio_investment.monthly_transactions の月の値になります（四捨五入の差を除く）
+  en: |-
+    A table of securities transactions between Japan and other countries by ten-day period (first, middle, and last part of each month). Each row is one combination of ten-day period, outward or inward, and security type, covering January 2005 onward.
+
+    - In direction, 対外証券投資 (portfolio investment assets, outward) is transactions in foreign securities by residents of Japan, and 対内証券投資 (portfolio investment liabilities, inward) is transactions in Japanese securities by foreign investors (non-residents)
+    - A positive net_acquisitions means net buying (net acquisition), and a negative value means net selling (net disposition)
+    - From January 2014, investment fund transactions, including contractual-type investment trusts, are included in 株式・投資ファンド持分 (equity and investment fund shares). Before that, contractual-type investment trusts (open-end) are included in 中長期債 (long-term debt securities)
+    - There are no subtotal or total rows. The sum over security types is the overall value
+    - The sum of the ten-day values equals the monthly value in portfolio_investment.monthly_transactions (except for rounding differences)
 primary_key:
   - start_date
   - direction
@@ -22,25 +33,51 @@ sources:
   - securities-transactions
 columns:
   - name: start_date
-    title: 旬の始まりの日
-    description: 1 日・11 日・21 日のどれか
+    title:
+      ja: 旬の始まりの日
+      en: Start date of the ten-day period
+    description:
+      ja: 1 日・11 日・21 日のどれか
+      en: The 1st, 11th, or 21st day of the month
   - name: end_date
-    title: 旬の終わりの日
+    title:
+      ja: 旬の終わりの日
+      en: End date of the ten-day period
   - name: direction
-    title: 対外・対内
-    description: 対外証券投資 か 対内証券投資
+    title:
+      ja: 対外・対内
+      en: Outward or inward
+    description:
+      ja: 対外証券投資 か 対内証券投資
+      en: 対外証券投資 (portfolio investment assets, outward) or 対内証券投資 (portfolio investment liabilities, inward)
     dimension: categorical
   - name: security_type
-    title: 証券の種類
-    description: 株式・投資ファンド持分、中長期債、短期債 のどれか
+    title:
+      ja: 証券の種類
+      en: Security type
+    description:
+      ja: 株式・投資ファンド持分、中長期債、短期債 のどれか
+      en: One of 株式・投資ファンド持分 (equity and investment fund shares), 中長期債 (long-term debt securities), or 短期債 (short-term debt securities)
     dimension: categorical
   - name: acquisitions
-    title: 取得（億円）
+    title:
+      ja: 取得（億円）
+      en: Acquisitions (100 million yen)
   - name: dispositions
-    title: 処分（億円）
+    title:
+      ja: 処分（億円）
+      en: Dispositions (100 million yen)
   - name: net_acquisitions
-    title: ネット（億円）
-    description: 取得から処分を引いた額。四捨五入のため、取得と処分の列の差と少し違うことがある
+    title:
+      ja: ネット（億円）
+      en: Net (100 million yen)
+    description:
+      ja: 取得から処分を引いた額。四捨五入のため、取得と処分の列の差と少し違うことがある
+      en: Acquisitions minus dispositions. Because of rounding, it may differ slightly from the difference between the acquisitions and dispositions columns
   - name: source_url
-    title: 出典の URL
-    description: この行を取り出した CSV の URL
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出した CSV の URL
+      en: URL of the CSV file from which this row was taken
