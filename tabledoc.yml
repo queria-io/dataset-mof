@@ -21,11 +21,18 @@ description:
 
     Source: Created by processing Interest Rate Information, Foreign Exchange Intervention Operations, and International Transactions in Securities (Ministry of Finance Japan, https://www.mof.go.jp/)
 topics:
-  - 財務省
-  - 金利
-  - 国債
-  - 為替介入
-  - 証券投資
+  ja:
+    - 財務省
+    - 金利
+    - 国債
+    - 為替介入
+    - 証券投資
+  en:
+    - Ministry of Finance
+    - interest rates
+    - government bonds
+    - foreign exchange intervention
+    - portfolio investment
 language: ja
 licenses:
   - JP-PDL-1.0
