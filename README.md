@@ -28,3 +28,7 @@ LIMIT 12
 ## 出典と利用条件
 
 [国債金利情報](https://www.mof.go.jp/jgbs/reference/interest_rate/index.htm)、[外国為替平衡操作の実施状況](https://www.mof.go.jp/policy/international_policy/reference/feio/data/index.html)、[対外及び対内証券売買契約等の状況](https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/data.htm)（財務省）を加工して作成しています。財務省のウェブサイトの[利用条件](https://www.mof.go.jp/about_mof/notice/index.html)は公共データ利用規約（第 1.0 版）です。使うときは出典と加工したことを書いてください。
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
