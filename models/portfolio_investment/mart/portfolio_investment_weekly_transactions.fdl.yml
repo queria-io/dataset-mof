@@ -1,24 +1,25 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: portfolio_investment.weekly_transactions
 title:
-  ja: 対外・対内証券投資（旬別）
-  en: International transactions in securities (ten-day periods)
+  ja: 対外・対内証券投資（週次）
+  en: International transactions in securities (weekly)
 description:
   ja: |-
-    日本と海外の間の証券の売買を、上旬・中旬・下旬ごとに持つテーブルです。1 行が 1 つの旬・対外か対内か・証券の種類で、2005 年 1 月から収録しています。
+    日本と海外の間の証券の売買を、週ごとに持つテーブルです。1 行が 1 つの週・対外か対内か・証券の種類で、2005 年 1 月から収録しています。
 
     - direction の 対外証券投資 は日本の居住者による海外の証券の売買、対内証券投資 は海外の投資家（非居住者）による日本の証券の売買です
     - net_acquisitions がプラスなら買い越し（取得超）、マイナスなら売り越し（処分超）です
     - 2014 年 1 月から、投資ファンドの取引は契約型投資信託も含めて 株式・投資ファンド持分 に入ります。それより前は、契約型投資信託（オープンエンド型）が 中長期債 に入っています
     - 小計・合計の行はありません。証券の種類を合計すると全体の値になります
-    - 旬の値を合計すると portfolio_investment.monthly_transactions の月の値になります（四捨五入の差を除く）
+    - 週は日曜日から土曜日までです。指定された大きな金融機関などの報告を集計した値で、ほぼ毎週、前の週の分が公表されます
   en: |-
-    A table of securities transactions between Japan and other countries by ten-day period (first, middle, and last part of each month). Each row is one combination of ten-day period, outward or inward, and security type, covering January 2005 onward.
+    A table of securities transactions between Japan and other countries by week. Each row is one combination of week, outward or inward, and security type, covering January 2005 onward.
 
     - In direction, 対外証券投資 (portfolio investment assets, outward) is transactions in foreign securities by residents of Japan, and 対内証券投資 (portfolio investment liabilities, inward) is transactions in Japanese securities by foreign investors (non-residents)
     - A positive net_acquisitions means net buying (net acquisition), and a negative value means net selling (net disposition)
     - From January 2014, investment fund transactions, including contractual-type investment trusts, are included in 株式・投資ファンド持分 (equity and investment fund shares). Before that, contractual-type investment trusts (open-end) are included in 中長期債 (long-term debt securities)
     - There are no subtotal or total rows. The sum over security types is the overall value
-    - The sum of the ten-day values equals the monthly value in portfolio_investment.monthly_transactions (except for rounding differences)
+    - A week runs from Sunday to Saturday. The values are compiled from reports by designated major financial institutions and others, and the data for the previous week is published almost every week
 primary_key:
   - start_date
   - direction
@@ -34,15 +35,12 @@ sources:
 columns:
   - name: start_date
     title:
-      ja: 旬の始まりの日
-      en: Start date of the ten-day period
-    description:
-      ja: 1 日・11 日・21 日のどれか
-      en: The 1st, 11th, or 21st day of the month
+      ja: 週の始まりの日
+      en: Start date of the week
   - name: end_date
     title:
-      ja: 旬の終わりの日
-      en: End date of the ten-day period
+      ja: 週の終わりの日
+      en: End date of the week
   - name: direction
     title:
       ja: 対外・対内
